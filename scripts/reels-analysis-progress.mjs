@@ -4,13 +4,31 @@ import { fileURLToPath } from 'node:url';
 import { reelsSources } from '../src/data/reels-sources.js';
 
 const rootDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const inventoryPath = path.join(
-  rootDir,
-  'research/reels-inventory/facebook-login-2026-09-04.json',
-);
+const inventoryPath = path.join(rootDir, 'research/reels-inventory/facebook-login-2026-09-04.json');
+const updateAuditPath = path.join(rootDir, 'research/video-inventory/update-audit-2026-09-13.json');
 const checkpointPath = path.join(rootDir, 'research/reels-analysis/checkpoint.json');
 
 const inventory = JSON.parse(fs.readFileSync(inventoryPath, 'utf8'));
+const updateAudit = JSON.parse(fs.readFileSync(updateAuditPath, 'utf8'));
+const updateBySlug = new Map(updateAudit.facebook.map((source) => [source.slug, source]));
+const currentInventorySources = inventory.sources.map((source) => {
+  const update = updateBySlug.get(source.slug);
+  if (!update) return source;
+  const removed = new Set([
+    ...(source.unavailableAtAudit ?? []),
+    ...(update.missingIds ?? []),
+    ...(update.unavailableIds ?? []),
+  ]);
+  const reelIds = [...new Set([
+    ...source.reelIds.filter((id) => !removed.has(id)),
+    ...update.newIds,
+  ])];
+  return {
+    ...source,
+    authenticatedCount: reelIds.length,
+    reelIds,
+  };
+});
 const checkpoint = fs.existsSync(checkpointPath)
   ? JSON.parse(fs.readFileSync(checkpointPath, 'utf8'))
   : { deferred: [] };
@@ -28,7 +46,7 @@ const getResearchState = async (slug) => {
   };
 };
 
-const rows = await Promise.all(inventory.sources.map(async (source) => {
+const rows = await Promise.all(currentInventorySources.map(async (source) => {
   const { analyzedIds, declaredCount, duplicateCount } = await getResearchState(source.slug);
   const inventoryIds = new Set(source.reelIds);
   const analyzed = [...analyzedIds].filter((id) => inventoryIds.has(id));
@@ -73,7 +91,7 @@ const totals = rows.reduce(
 
 console.table(rows);
 console.log(JSON.stringify({
-  inventoryEnumeratedAt: inventory.enumeratedAt ?? null,
+  inventoryEnumeratedAt: updateAudit.auditedAt ?? inventory.enumeratedAt ?? null,
   checkpointUpdatedAt: checkpoint.updatedAt ?? null,
   totals,
 }, null, 2));

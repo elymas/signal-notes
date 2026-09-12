@@ -1,14 +1,14 @@
 // 공개 사이트 통계. AUDIT 값은 감사 문서 기준, ARCHIVE 값은 데이터 레지스트리 기준.
 export const researchStats = {
   reelsSources: 15,
-  reelsAnalyzed: 6526,
-  reelsInventory: 6529,
+  reelsAnalyzed: 6553,
+  reelsInventory: 6556,
   youtubeChannels: 4,
-  youtubeVideos: 199,
-  youtubeLongForm: 139,
+  youtubeVideos: 204,
+  youtubeLongForm: 144,
   youtubeShorts: 60,
   restrictedVideos: 0,
-  auditedAt: '2026.09.04',
+  auditedAt: '2026.09.13',
 };
 
 export const researchModules = [
@@ -18,7 +18,7 @@ export const researchModules = [
     kicker: 'FACEBOOK / REELS',
     title: '릴스 리서치',
     description: '15개 공개 프로필의 릴스를 출처별로 전사하고, 셋업·리스크·심리·논평을 재현 가능성 기준으로 분류합니다.',
-    metric: '6,526',
+    metric: '6,553',
     metricLabel: 'ANALYZED NOTES',
     accent: 'coral',
   },
@@ -28,7 +28,7 @@ export const researchModules = [
     kicker: 'YOUTUBE / CHANNELS',
     title: '유튜브 분석',
     description: '4개 채널의 공개 영상 전체를 제목·설명·자막과 대조하고, 성과 주장과 실행 규칙을 분리합니다.',
-    metric: '199',
+    metric: '204',
     metricLabel: 'PUBLIC VIDEOS',
     accent: 'green',
   },

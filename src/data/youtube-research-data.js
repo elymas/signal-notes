@@ -4,6 +4,7 @@ import {
   videoPatterns as stockVideoPatterns,
 } from './hidden-riches-video-data.js';
 import { youtubeUpdate20260904 } from './youtube-updates/update-2026-09-04.js';
+import { youtubeUpdate20260913 } from './youtube-updates/update-2026-09-13.js';
 
 const cryptoVideoPatterns = {
   signal: {
@@ -178,10 +179,16 @@ export const youtubeResearchChannels = [
     name: '주식해서한강뷰삼촌',
     url: 'https://www.youtube.com/channel/UC9u1oiGsAYwk6OKgfR5jRkA',
     ...hiddenRichesAudit,
-    autoCaptioned: 98,
+    channelReported: 101,
+    publicVideos: 101,
+    longForm: 90,
+    shorts: 11,
+    captioned: 101,
+    autoCaptioned: 101,
     audioTranscribed: 0,
-    dateRange: '2026.05.06–2026.09.03',
-    note: '공개 Videos 87편과 Shorts 11편을 전수 분석했습니다. 기존 공개 목록 밖 1편은 비공개·삭제·예약·집계 지연 여부를 외부에서 확정할 수 없습니다.',
+    auditedAt: '2026.09.13',
+    dateRange: '2026.05.06–2026.09.11',
+    note: '공개 Videos 90편과 Shorts 11편을 전수 분석했습니다. 2026.09.13 Aside 재감사에서 신규 3편의 자동자막·원본 미디어·대표 화면을 추가 확인했습니다.',
   },
   {
     id: 'UC9kFKSIHmlyWfFqyYeOar8A',
@@ -222,17 +229,17 @@ export const youtubeResearchChannels = [
     slug: 'stock-is-joogwangil',
     name: '주식은주광일',
     url: 'https://youtube.com/@a4dpdl',
-    channelReported: 37,
-    publicVideos: 37,
-    longForm: 37,
+    channelReported: 39,
+    publicVideos: 39,
+    longForm: 39,
     shorts: 0,
-    captioned: 37,
-    autoCaptioned: 37,
+    captioned: 39,
+    autoCaptioned: 39,
     audioTranscribed: 0,
     unavailableGap: 0,
-    auditedAt: '2026.09.04',
-    dateRange: '2026.05.28–2026.09.04',
-    note: 'Aside로 채널 동영상 탭을 끝까지 확인하고, 공개 영상 37편의 제목·설명·자동자막·대표 화면과 yt-dlp 메타데이터를 대조했습니다. 시장 테마와 종목·목표가 주장은 영상 주장으로 분리했습니다.',
+    auditedAt: '2026.09.13',
+    dateRange: '2026.05.28–2026.09.11',
+    note: 'Aside로 채널 동영상 탭을 끝까지 확인하고, 공개 영상 39편의 제목·설명·자동자막·대표 화면과 yt-dlp 메타데이터를 대조했습니다. 시장 테마와 종목·목표가 주장은 영상 주장으로 분리했습니다.',
   },
 ];
 
@@ -277,7 +284,10 @@ const attachChannel = (videos, channel) => videos.map((video) => ({
 }));
 
 export const youtubeResearchVideos = youtubeResearchChannels.flatMap((channel) => {
-  const update = youtubeUpdate20260904.filter((video) => video.channelSlug === channel.slug);
+  const update = [
+    ...youtubeUpdate20260904,
+    ...youtubeUpdate20260913,
+  ].filter((video) => video.channelSlug === channel.slug);
   if (channel.slug === 'hidden-riches') {
     return [...attachChannel(hiddenRichesVideos.map((video) => ({ ...video, transcriptSource: '자동자막' })), channel), ...attachChannel(update, channel)];
   }
@@ -293,8 +303,8 @@ export const youtubeResearchAudit = {
   shorts: youtubeResearchChannels.reduce((sum, channel) => sum + channel.shorts, 0),
   captioned: youtubeResearchChannels.reduce((sum, channel) => sum + channel.captioned, 0),
   unavailableGap: youtubeResearchChannels.reduce((sum, channel) => sum + channel.unavailableGap, 0),
-  auditedAt: '2026.09.04',
-  note: '4개 채널의 공개 영상 199편을 모두 분석했습니다. 로그인·연령·멤버십 제한으로 불완전한 분석은 0편이며, 기존 채널의 공개 목록 밖 1편만 미확인 상태입니다.',
+  auditedAt: '2026.09.13',
+  note: '4개 채널의 공개 영상 204편을 모두 분석했습니다. 2026.09.13 신규 5편은 원본 미디어·자동자막·대표 화면을 추가 대조했습니다.',
 };
 
 export const youtubeVideoKinds = ['전체', ...Array.from(new Set(youtubeResearchVideos.map((video) => video.kind)))];

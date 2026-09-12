@@ -2,12 +2,12 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { reelsSources } from '../src/data/reels-sources.js';
-import { reelEditorialOverrides20260904 } from '../src/data/reels-updates/editorial-overrides-2026-09-04.js';
+import { reelsUpdate20260913 } from '../src/data/reels-updates/update-2026-09-13.js';
 import { youtubeResearchChannels, youtubeResearchVideos } from '../src/data/youtube-research-data.js';
 
 const rootDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const audit = JSON.parse(fs.readFileSync(path.join(rootDir, 'research/video-inventory/update-audit-2026-09-04.json'), 'utf8'));
-const artifactRoot = path.join(rootDir, 'artifacts/video-update-2026-09-04');
+const audit = JSON.parse(fs.readFileSync(path.join(rootDir, 'research/video-inventory/update-audit-2026-09-13.json'), 'utf8'));
+const artifactRoot = path.join(rootDir, 'artifacts/video-update-2026-09-13');
 const targetFacebook = new Map(audit.facebook.flatMap((source) => source.newIds.map((id) => [id, source.slug])));
 const targetYoutube = new Map(audit.youtube.flatMap((source) => source.newIds.map((id) => [id, source.slug])));
 const processPattern = /스크롤|목록 등록|추가 확인된 공개|전사 작업|분석 대상으로 등록/;
@@ -25,8 +25,11 @@ const hasRawEnglish = (value) => {
 };
 
 const failures = [];
-if (reelEditorialOverrides20260904.size !== targetFacebook.size) {
-  failures.push(`facebook: expected ${targetFacebook.size} editorial reviews, got ${reelEditorialOverrides20260904.size}`);
+const editorialRows = new Map(
+  [...reelsUpdate20260913.values()].flatMap((items) => items.map((item) => [String(item.id), item])),
+);
+if (editorialRows.size !== targetFacebook.size) {
+  failures.push(`facebook: expected ${targetFacebook.size} editorial reviews, got ${editorialRows.size}`);
 }
 const facebookRows = [];
 const seenFacebook = new Set();
@@ -42,7 +45,7 @@ for (const source of reelsSources) {
     const visible = [reel.title, reel.core, ...(reel.rules ?? []), reel.cta, reel.caution].join(' ');
     if (!(reel.title && reel.core && reel.rules?.length && reel.cta && reel.caution && reel.kind && reel.verdict && reel.tags?.length)) failures.push(`${source.slug}/${id}: incomplete card`);
     if (reel.transcriptVerified !== true || !(reel.transcriptWordCount > 0) || !reel.transcriptSource) failures.push(`${source.slug}/${id}: transcript evidence missing`);
-    if (!reelEditorialOverrides20260904.has(id)) failures.push(`${source.slug}/${id}: editorial review missing`);
+    if (!editorialRows.has(id)) failures.push(`${source.slug}/${id}: editorial review missing`);
     if (!koreanPattern.test(visible) || foreignPattern.test(visible) || processPattern.test(visible) || brokenEditorialPattern.test(visible) || hasRawEnglish(visible)) failures.push(`${source.slug}/${id}: visible text quality failure`);
     const seconds = parseDuration(reel.duration);
     if (seconds >= 300 && reel.transcriptWordCount / (seconds / 60) < 40) failures.push(`${source.slug}/${id}: low-density long transcript`);
@@ -61,7 +64,7 @@ for (const id of targetFacebook.keys()) if (!seenFacebook.has(id)) failures.push
 
 const youtubeIds = youtubeResearchVideos.map(({ id }) => String(id));
 if (youtubeIds.length !== new Set(youtubeIds).size) failures.push('youtube: duplicate rendered IDs');
-if (youtubeIds.length !== 199) failures.push(`youtube: expected 199 rendered, got ${youtubeIds.length}`);
+if (youtubeIds.length !== 204) failures.push(`youtube: expected 204 rendered, got ${youtubeIds.length}`);
 const seenYoutube = new Set();
 for (const video of youtubeResearchVideos.filter((item) => targetYoutube.has(String(item.id)))) {
   const id = String(video.id);

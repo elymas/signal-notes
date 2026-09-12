@@ -1,0 +1,29 @@
+{
+  "auditedAt": "2026-09-13",
+  "timezone": "Asia/Seoul",
+  "method": "Aside authenticated infinite-scroll saturation for Facebook and full public Videos/Shorts inventory comparison for YouTube; each new item is keyed by its canonical platform ID",
+  "facebook": [
+    {"slug":"ahmed-on-chart","profileUrl":"https://www.facebook.com/people/Ahmed-On-Chart/61588303147986/?sk=reels_tab","baselineCount":143,"currentPublicCount":149,"newIds":["951648147330947","1686569276231370","1613805306820462","28543550315280037","1061856330168077","1699308521145568"],"consecutiveStableChecks":8},
+    {"slug":"tarzan-trading-tt","profileUrl":"https://www.facebook.com/profile.php?id=61580432620692&sk=reels_tab","baselineCount":403,"currentPublicCount":411,"newIds":["1979930152705619","1831463401538244","1667196861644920","1418596473806463","944681485350722","1064412603044589","1839759674061040","1389544389266591"],"consecutiveStableChecks":8},
+    {"slug":"erick-jablonski","profileUrl":"https://www.facebook.com/erickjablonski/reels/","baselineCount":987,"currentPublicCount":991,"newIds":["1401786248751360","1586551803013846","1115436114768021","954070176980054"],"consecutiveStableChecks":8},
+    {"slug":"luxalgo","profileUrl":"https://www.facebook.com/luxalgo/reels/","baselineCount":227,"currentPublicCount":230,"newIds":["2023631081911025","2649609335442017","1822506612089175"],"consecutiveStableChecks":8},
+    {"slug":"yostrades","profileUrl":"https://www.facebook.com/profile.php?id=61590091542659&sk=reels_tab","baselineCount":38,"currentPublicCount":39,"newIds":["1563702318013796"],"consecutiveStableChecks":8},
+    {"slug":"trade-with-pat","profileUrl":"https://www.facebook.com/tradewithpatty/reels/","baselineCount":124,"currentPublicCount":127,"newIds":["1452535453367828","2307855516642061","1088020286977109"],"consecutiveStableChecks":8},
+    {"slug":"novo-legacy","profileUrl":"https://www.facebook.com/novo.legacy/reels/","baselineCount":107,"currentPublicCount":110,"newIds":["1890076558641700","1379816791030874","4467493820203190"],"consecutiveStableChecks":8},
+    {"slug":"official-20-minute-trader","profileUrl":"https://www.facebook.com/Official20MinuteTrader/reels/","baselineCount":375,"currentPublicCount":379,"newIds":["1392093756368732","1766405697894902","1563800324882799","1049259917977475","1388284620089412","2498870740631779","1647275260072891","1792768082152829","1099429729703701","1404776521610505","1440148741260645","1590867415773209","1533027265534774","2743630752685310"],"missingIds":["1067221169098665","1745400073561562","1285818993490983","1541594443617265","1407235771325986","1028310090189129","1063511339962138","1220981026840511","1377687704502846","1079945284710455"],"unavailableIds":["1066216143022182","1359899435608688","1351082473669663","2278642192944343","2608498649615024","1856471155379137","2103150617223826","1511440570668717","1760711781941063","1785716699277726","1015237098019707","1345085930581016"],"consecutiveStableChecks":8},
+    {"slug":"raghee-horner","profileUrl":"https://www.facebook.com/raghee/reels/","baselineCount":247,"currentPublicCount":254,"newIds":["1601674551437318","1365424825581574","1844430163214860","1662699278556742","2192354024826954","27237134709296176","1708912606861536"],"consecutiveStableChecks":8}
+  ],
+  "facebookDeferred": [
+    {"slug":"travis-woo","profileUrl":"https://www.facebook.com/traviswooofficial/reels/","reason":"로그인 세션에서 This content isn't available right now"},
+    {"slug":"dumb-hunter","profileUrl":"https://www.facebook.com/DumbHuntertrading/reels/","reason":"로그인 세션에서 This content isn't available right now"},
+    {"slug":"max-anthony","profileUrl":"https://www.facebook.com/maxxanthonyofficial/reels/","reason":"로그인 세션에서 This content isn't available right now"},
+    {"slug":"omar-agag","profileUrl":"https://www.facebook.com/omar.agag.official/reels/","reason":"로그인 세션에서 This content isn't available right now"},
+    {"slug":"trader-note-jason","profileUrl":"https://www.facebook.com/tradersnotes/reels/","reason":"프로필명이 변경되어 Reels 탭을 확인할 수 없음"},
+    {"slug":"coin-announcer","profileUrl":"https://www.facebook.com/profile.php?id=61575861656077&sk=reels_tab","reason":"프로필명이 변경되어 Reels 탭을 확인할 수 없음"}
+  ],
+  "youtube": [
+    {"slug":"hidden-riches","channelId":"UC9u1oiGsAYwk6OKgfR5jRkA","channelUrl":"https://www.youtube.com/channel/UC9u1oiGsAYwk6OKgfR5jRkA","baselinePublicCount":98,"currentPublicCount":101,"newIds":["fzBF3PikN_Q","LUiFGtmJcNc","RzAU-e9Vqxo"]},
+    {"slug":"stock-is-joogwangil","channelId":"UCloBYBi2uqRBDYIehpOhVrw","channelUrl":"https://youtube.com/@a4dpdl","baselinePublicCount":37,"currentPublicCount":39,"newIds":["jqQMF_cYIO4","e7iOB0oL9f0"]}
+  ],
+  "summary": {"facebookNew":49,"youtubeNew":5,"totalNew":54,"facebookDeferredChannels":6}
+}
