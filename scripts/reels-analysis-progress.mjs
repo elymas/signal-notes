@@ -4,8 +4,8 @@ import { fileURLToPath } from 'node:url';
 import { reelsSources } from '../src/data/reels-sources.js';
 
 const rootDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const inventoryPath = path.join(rootDir, 'research/reels-inventory/facebook-login-2026-09-04.json');
-const updateAuditPath = path.join(rootDir, 'research/video-inventory/update-audit-2026-09-13.json');
+const inventoryPath = path.join(rootDir, 'research/reels-inventory/facebook-login-2026-09-17.json');
+const updateAuditPath = path.join(rootDir, 'research/video-inventory/update-audit-2026-09-17.json');
 const checkpointPath = path.join(rootDir, 'research/reels-analysis/checkpoint.json');
 
 const inventory = JSON.parse(fs.readFileSync(inventoryPath, 'utf8'));
@@ -14,18 +14,20 @@ const updateBySlug = new Map(updateAudit.facebook.map((source) => [source.slug, 
 const currentInventorySources = inventory.sources.map((source) => {
   const update = updateBySlug.get(source.slug);
   if (!update) return source;
-  const removed = new Set([
-    ...(source.unavailableAtAudit ?? []),
-    ...(update.missingIds ?? []),
-    ...(update.unavailableIds ?? []),
-  ]);
+  const removed = source.auditDeferredReason
+    ? new Set()
+    : new Set([
+      ...(source.unavailableAtAudit ?? []),
+      ...(update.missingIds ?? []),
+      ...(update.unavailableIds ?? []),
+    ]);
   const reelIds = [...new Set([
     ...source.reelIds.filter((id) => !removed.has(id)),
     ...update.newIds,
   ])];
   return {
     ...source,
-    authenticatedCount: reelIds.length,
+    authenticatedCount: source.authenticatedCount,
     reelIds,
   };
 });
@@ -49,9 +51,13 @@ const getResearchState = async (slug) => {
 const rows = await Promise.all(currentInventorySources.map(async (source) => {
   const { analyzedIds, declaredCount, duplicateCount } = await getResearchState(source.slug);
   const inventoryIds = new Set(source.reelIds);
-  const analyzed = [...analyzedIds].filter((id) => inventoryIds.has(id));
-  const missingFromInventory = [...analyzedIds].filter((id) => !inventoryIds.has(id));
-  const deferred = source.reelIds.filter((id) => deferredIds.has(id));
+  const sourceUnavailable = Boolean(source.auditDeferredReason);
+  const sourceDeferredIds = sourceUnavailable
+    ? new Set(source.reelIds)
+    : deferredIds;
+  const analyzed = [...analyzedIds].filter((id) => inventoryIds.has(id) && !sourceDeferredIds.has(id));
+  const missingFromInventory = [...analyzedIds].filter((id) => !inventoryIds.has(id) && !sourceDeferredIds.has(id));
+  const deferred = source.reelIds.filter((id) => sourceDeferredIds.has(id));
   const pending = source.reelIds.filter(
     (id) => !analyzedIds.has(id) && !deferredIds.has(id),
   );

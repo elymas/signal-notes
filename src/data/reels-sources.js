@@ -14,6 +14,7 @@ import { recentKoreanCorrections } from './reels-transcripts/recent-korean-corre
 import { TraderNoteJasonTranscriptOverrides } from './reels-transcripts/trader-note-jason.js';
 import { reelsUpdate20260904 } from './reels-updates/update-2026-09-04.js';
 import { reelsUpdate20260913 } from './reels-updates/update-2026-09-13.js';
+import { reelsUpdate20260917 } from './reels-updates/update-2026-09-17.js';
 import { DumbHunterNoAudioEditorialOverrides } from './reels-updates/dumb-hunter-no-audio-overrides.js';
 
 const recoveredTranscriptOverrides = new Map([
@@ -285,7 +286,7 @@ const applyRecoveredTranscript = (slug, reel) => {
   };
 };
 
-const updateAuditDate = '2026.09.13';
+const updateAuditDate = '2026.09.17';
 const unavailableAtLastAudit = new Set([
   '1066216143022182', '1359899435608688', '1351082473669663',
   '2278642192944343', '2608498649615024', '1856471155379137',
@@ -336,6 +337,7 @@ async function loadStandardResearch(modulePromise) {
       ...misplacedReels,
       ...(reelsUpdate20260904.get(research.slug) ?? []),
       ...(reelsUpdate20260913.get(research.slug) ?? []),
+      ...(reelsUpdate20260917.get(research.slug) ?? []),
     ]
       .filter((reel) => normalized.slug !== 'official-20-minute-trader' || !unavailableAtLastAudit.has(String(reel.id)))
       .map((reel) => [String(reel.id), {
@@ -353,18 +355,18 @@ async function loadStandardResearch(modulePromise) {
 }
 
 export const reelsSources = [
-  { slug: 'ahmed-on-chart', profileName: 'Ahmed On Chart', notes: 149, load: () => loadStandardResearch(import('./reels-pages/ahmed-on-chart.js')) },
-  { slug: 'travis-woo', profileName: 'Travis Woo', notes: 733, load: () => loadStandardResearch(import('./reels-pages/travis-woo.js')) },
-  { slug: 'tarzan-trading-tt', profileName: 'Tarzan Trading TT', notes: 411, load: () => loadStandardResearch(import('./reels-pages/tarzan-trading-tt.js')) },
-  { slug: 'erick-jablonski', profileName: 'Erick Jablonski', notes: 991, load: () => loadStandardResearch(import('./reels-pages/erick-jablonski.js')) },
-  { slug: 'luxalgo', profileName: 'LuxAlgo', notes: 230, load: () => loadStandardResearch(import('./reels-pages/luxalgo.js')) },
-  { slug: 'trader-note-jason', profileName: 'TradersNotes Jason', notes: 139, load: () => loadStandardResearch(import('./reels-pages/trader-note-jason.js')) },
-  { slug: 'dumb-hunter', profileName: 'Dumb Hunter', notes: 1800, load: () => loadStandardResearch(import('./reels-pages/dumb-hunter.js')) },
+  { slug: 'ahmed-on-chart', profileName: 'Ahmed On Chart', notes: 153, load: () => loadStandardResearch(import('./reels-pages/ahmed-on-chart.js')) },
+  { slug: 'travis-woo', profileName: 'Travis Woo', notes: 777, load: () => loadStandardResearch(import('./reels-pages/travis-woo.js')) },
+  { slug: 'tarzan-trading-tt', profileName: 'Tarzan Trading TT', notes: 414, load: () => loadStandardResearch(import('./reels-pages/tarzan-trading-tt.js')) },
+  { slug: 'erick-jablonski', profileName: 'Erick Jablonski', notes: 994, load: () => loadStandardResearch(import('./reels-pages/erick-jablonski.js')) },
+  { slug: 'luxalgo', profileName: 'LuxAlgo', notes: 232, load: () => loadStandardResearch(import('./reels-pages/luxalgo.js')) },
+  { slug: 'trader-note-jason', profileName: 'TradersNotes Jason', notes: 141, load: () => loadStandardResearch(import('./reels-pages/trader-note-jason.js')) },
+  { slug: 'dumb-hunter', profileName: 'Dumb Hunter', notes: 1827, load: () => loadStandardResearch(import('./reels-pages/dumb-hunter.js')) },
   { slug: 'coin-announcer', profileName: '코인하는 아나운서', notes: 275, load: () => loadStandardResearch(import('./reels-pages/coin-announcer.js')) },
   {
     slug: 'max-anthony',
     profileName: 'Max Anthony',
-    notes: 867,
+    notes: 877,
     load: async () => {
       const { getReelUrl: createReelUrl, reelResearch, reelsResearchMeta } = await import('./reels-research-data.js');
       const reels = sortReelsNewestFirst([
@@ -373,6 +375,10 @@ export const reelsSources = [
           sourceUrl: createReelUrl(reel.id),
         })),
         ...(reelsUpdate20260904.get('max-anthony') ?? []),
+        ...(reelsUpdate20260917.get('max-anthony') ?? []).map((reel) => ({
+          ...reel,
+          sourceUrl: reel.sourceUrl ?? createReelUrl(reel.id),
+        })),
       ]);
       return {
         slug: 'max-anthony',
@@ -395,10 +401,10 @@ export const reelsSources = [
   },
   { slug: 'omar-agag', profileName: 'Omar Agag', notes: 49, load: () => loadStandardResearch(import('./reels-pages/omar-agag.js')) },
   { slug: 'yostrades', profileName: 'yostrades', notes: 39, load: () => loadStandardResearch(import('./reels-pages/yostrades.js')) },
-  { slug: 'trade-with-pat', profileName: 'Trade with Pat', notes: 127, load: () => loadStandardResearch(import('./reels-pages/trade-with-pat.js')) },
-  { slug: 'novo-legacy', profileName: 'Novo Legacy', notes: 110, load: () => loadStandardResearch(import('./reels-pages/novo-legacy.js')) },
-  { slug: 'official-20-minute-trader', profileName: '20-Minute Trader', notes: 379, load: () => loadStandardResearch(import('./reels-pages/official-20-minute-trader.js')) },
-  { slug: 'raghee-horner', profileName: 'Raghee Horner', notes: 254, load: () => loadStandardResearch(import('./reels-pages/raghee-horner.js')) },
+  { slug: 'trade-with-pat', profileName: 'Trade with Pat', notes: 128, load: () => loadStandardResearch(import('./reels-pages/trade-with-pat.js')) },
+  { slug: 'novo-legacy', profileName: 'Novo Legacy', notes: 111, load: () => loadStandardResearch(import('./reels-pages/novo-legacy.js')) },
+  { slug: 'official-20-minute-trader', profileName: '20-Minute Trader', notes: 386, load: () => loadStandardResearch(import('./reels-pages/official-20-minute-trader.js')) },
+  { slug: 'raghee-horner', profileName: 'Raghee Horner', notes: 258, load: () => loadStandardResearch(import('./reels-pages/raghee-horner.js')) },
 ];
 
 export const reelsSourcesBySlug = new Map(reelsSources.map((source) => [source.slug, source]));

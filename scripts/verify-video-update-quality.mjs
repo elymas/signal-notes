@@ -2,13 +2,16 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { reelsSources } from '../src/data/reels-sources.js';
-import { reelsUpdate20260913 } from '../src/data/reels-updates/update-2026-09-13.js';
+import { reelsUpdate20260917 } from '../src/data/reels-updates/update-2026-09-17.js';
 import { youtubeResearchChannels, youtubeResearchVideos } from '../src/data/youtube-research-data.js';
 
 const rootDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const audit = JSON.parse(fs.readFileSync(path.join(rootDir, 'research/video-inventory/update-audit-2026-09-13.json'), 'utf8'));
-const artifactRoot = path.join(rootDir, 'artifacts/video-update-2026-09-13');
-const targetFacebook = new Map(audit.facebook.flatMap((source) => source.newIds.map((id) => [id, source.slug])));
+const audit = JSON.parse(fs.readFileSync(path.join(rootDir, 'research/video-inventory/update-audit-2026-09-17.json'), 'utf8'));
+const artifactRoot = path.join(rootDir, 'artifacts/reels-analysis-batch-2026-09-17');
+const pendingFacebookIds = new Set((audit.facebookPending ?? []).map(({ id }) => String(id)));
+const targetFacebook = new Map(audit.facebook.flatMap((source) => source.newIds
+  .filter((id) => !pendingFacebookIds.has(String(id)))
+  .map((id) => [id, source.slug])));
 const targetYoutube = new Map(audit.youtube.flatMap((source) => source.newIds.map((id) => [id, source.slug])));
 const processPattern = /스크롤|목록 등록|추가 확인된 공개|전사 작업|분석 대상으로 등록/;
 const brokenEditorialPattern = /트레이딩 화면을 활용한 짧은 장면|트레이딩 화면과 음악 또는 짧은 반응|공정가ap|스팩핑|프로포즈드 계정|브ulls|그라프팅/;
@@ -26,7 +29,7 @@ const hasRawEnglish = (value) => {
 
 const failures = [];
 const editorialRows = new Map(
-  [...reelsUpdate20260913.values()].flatMap((items) => items.map((item) => [String(item.id), item])),
+  [...reelsUpdate20260917.values()].flatMap((items) => items.map((item) => [String(item.id), item])),
 );
 if (editorialRows.size !== targetFacebook.size) {
   failures.push(`facebook: expected ${targetFacebook.size} editorial reviews, got ${editorialRows.size}`);
@@ -49,7 +52,7 @@ for (const source of reelsSources) {
     if (!koreanPattern.test(visible) || foreignPattern.test(visible) || processPattern.test(visible) || brokenEditorialPattern.test(visible) || hasRawEnglish(visible)) failures.push(`${source.slug}/${id}: visible text quality failure`);
     const seconds = parseDuration(reel.duration);
     if (seconds >= 300 && reel.transcriptWordCount / (seconds / 60) < 40) failures.push(`${source.slug}/${id}: low-density long transcript`);
-    const artifactDir = path.join(artifactRoot, 'facebook', source.slug);
+    const artifactDir = path.join(artifactRoot, source.slug);
     if (!fs.existsSync(path.join(artifactDir, `${id}.info.json`))) failures.push(`${source.slug}/${id}: metadata artifact missing`);
     if (!fs.existsSync(path.join(artifactDir, `${id}.sheet.jpg`))) failures.push(`${source.slug}/${id}: contact sheet missing`);
     if (!fs.existsSync(path.join(artifactDir, `${id}.visual.txt`))) failures.push(`${source.slug}/${id}: visual OCR missing`);
