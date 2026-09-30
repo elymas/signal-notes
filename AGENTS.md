@@ -11,7 +11,7 @@ The rules below are mandatory for every future Facebook Reels or YouTube researc
 5. If a video has no usable audio, use its post caption together with representative frames/contact sheets and label that evidence path explicitly. Never present this fallback as a speech transcript.
 6. Build each site entry from transcript and frame evidence. Write the visible title, core insight, rules, and caution in concise Korean by default; an original-language title may remain only as a reference field. Include the real topic, concrete instructions or rules, important claims and CTA, and missing risk controls such as stop, exit, position size, or costs. Store transcript source and word count. Do not publish a title-only placeholder, raw transcript quotation, collection note, scroll/audit wording, or an explanation of how the content was produced.
 7. Preserve raw media, full transcripts, metadata, and contact sheets as local audit artifacts. Do not commit large artifact directories or authentication/session data.
-8. Before declaring a channel complete, run:
+8. Before declaring a channel complete, run these from the research project root (`output_research/` in `hiddenriches-mimic`; the repository root in `signal-note`), where the scripts are defined:
    - `npm run reels:progress`
    - `npm run reels:verify-quality`
    - `npm run build`
