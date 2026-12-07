@@ -5,7 +5,7 @@ import react from '@vitejs/plugin-react';
 const siteRoot = fileURLToPath(new URL('.', import.meta.url));
 export default defineConfig({
   root: siteRoot,
-  base: '/signal-note/',
+  base: '/signal-notes/',
   plugins: [react()],
   build: {
     outDir: fileURLToPath(new URL('./dist', import.meta.url)),

@@ -11,12 +11,12 @@ The rules below are mandatory for every future Facebook Reels or YouTube researc
 5. If a video has no usable audio, use its post caption together with representative frames/contact sheets and label that evidence path explicitly. Never present this fallback as a speech transcript.
 6. Build each site entry from transcript and frame evidence. Write the visible title, core insight, rules, and caution in concise Korean by default; an original-language title may remain only as a reference field. Include the real topic, concrete instructions or rules, important claims and CTA, and missing risk controls such as stop, exit, position size, or costs. Store transcript source and word count. Do not publish a title-only placeholder, raw transcript quotation, collection note, scroll/audit wording, or an explanation of how the content was produced.
 7. Preserve raw media, full transcripts, metadata, and contact sheets as local audit artifacts. Do not commit large artifact directories or authentication/session data.
-8. Before declaring a channel complete, run these from the research project root (`output_research/` in `hiddenriches-mimic`; the repository root in `signal-note`), where the scripts are defined:
+8. Before declaring a channel complete, run these from the research project root (`output_research/` in `hiddenriches-mimic`; the repository root in `signal-notes`), where the scripts are defined:
    - `npm run reels:progress`
    - `npm run reels:verify-quality`
    - `npm run build`
    - Aside browser QA on the global Reels page and the channel detail page
 9. A completion report must distinguish audited inventory, analyzed/rendered items, deferred items, and pending items. Do not claim “all videos” unless infinite-scroll saturation and the count invariants have both been verified.
-10. The canonical source is `/Users/masterp/Projects/superwork/hiddenriches-mimic/output_research`. The public deployment repository is `/Users/masterp/Projects/superwork/signal-note`. After approved publication, sync managed source files while excluding `.git`, `node_modules`, `dist`, `.DS_Store`, and `artifacts`; re-run validation in the deployment repository; then commit and push `signal-note/main`.
+10. The canonical source is `/Users/masterp/Projects/superwork/hiddenriches-mimic/output_research`. The public deployment repository is `/Users/masterp/Projects/superwork/signal-notes`. After approved publication, sync managed source files while excluding `.git`, `node_modules`, `dist`, `.DS_Store`, and `artifacts`; re-run validation in the deployment repository; then commit and push `signal-notes/main`.
 
 The detailed 2026-08-26 baseline audit is in the research project's `docs/reels/transcript-rework-audit-2026-08-26.md`.

@@ -8,7 +8,7 @@
 - YouTube: 4개 채널, 공개 영상 185 / 185편 분석 완료
 - 로그인·연령·멤버십·지역 제한으로 불완전하게 분석된 공개 YouTube 영상: 0편
 - 최신 로컬 감사: 2026-08-26 Facebook Reels 15개 출처 6,408편 재집계, 실제 콘텐츠 객체 5,149편
-- 공개 배포: `https://elymas.github.io/signal-note/`(로컬 변경은 별도 배포 저장소 동기화 전까지 반영되지 않음)
+- 공개 배포: `https://elymas.github.io/signal-notes/`(로컬 변경은 별도 배포 저장소 동기화 전까지 반영되지 않음)
 
 사이트 분리, 채널별 진척률, 품질 점검, 배포 및 동기화 기준은 [작업 현황 문서](docs/PROJECT_STATUS_2026-08-21.md)를 참고합니다. 2026-08-26 채널 수량 정정과 Novo Legacy·20-Minute Trader·Raghee Horner 전사 기반 재작업 내역은 [릴스 수량·전사 품질 재감사](docs/reels/transcript-rework-audit-2026-08-26.md)에 기록했습니다.
 
@@ -25,9 +25,9 @@ npm run preview
 
 ## 라우트
 
-- `/signal-note/` 영상 증거 아카이브 홈
-- `/signal-note/reels/` 릴스 리서치
-- `/signal-note/youtube/` 유튜브 채널 분석
+- `/signal-notes/` 영상 증거 아카이브 홈
+- `/signal-notes/reels/` 릴스 리서치
+- `/signal-notes/youtube/` 유튜브 채널 분석
 
 ## 폴더
 
@@ -60,11 +60,11 @@ npm run preview
 
 ## 동기화
 
-로컬 원본은 `hiddenriches-mimic/output_research/`, GitHub Pages 배포 저장소는 별도의 `signal-note/`입니다. 로컬 원본을 수정하는 것만으로는 배포되지 않으며, 관리 대상 파일을 배포 저장소에 동기화한 뒤 `signal-note/main`에 commit·push해야 합니다.
+로컬 원본은 `hiddenriches-mimic/output_research/`, GitHub Pages 배포 저장소는 별도의 `signal-notes/`입니다. 로컬 원본을 수정하는 것만으로는 배포되지 않으며, 관리 대상 파일을 배포 저장소에 동기화한 뒤 `signal-notes/main`에 commit·push해야 합니다.
 
 `node_modules/`, `dist/`, `.DS_Store`, 로컬 캐시와 임시 파일은 동기화하지 않습니다.
 
-GitHub Pages 배포 주소는 `https://elymas.github.io/signal-note/`입니다. 빌드 후 각 공개 라우트에 정적 `index.html`을 만들고, 알 수 없는 경로에는 `404.html`을 제공해 `/signal-note/reels`, `/signal-note/youtube` 직접 접속도 React Router로 연결합니다.
+GitHub Pages 배포 주소는 `https://elymas.github.io/signal-notes/`입니다. 빌드 후 각 공개 라우트에 정적 `index.html`을 만들고, 알 수 없는 경로에는 `404.html`을 제공해 `/signal-notes/reels`, `/signal-notes/youtube` 직접 접속도 React Router로 연결합니다.
 
 ## 배포
 
