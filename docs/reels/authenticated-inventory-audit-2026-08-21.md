@@ -31,7 +31,7 @@ Facebook에 로그인된 Aside Browser 계정 `u0`에서 프로젝트의 9개 Re
 - 신규 ID: 167개
 - 수량 공식 검증: `5,436 - 2,754 = 2,682`
 
-전체 ID 배열은 [`research/reels-inventory/facebook-login-2026-08-21.json`](../../research/reels-inventory/facebook-login-2026-08-21.json)에 저장했다. 브라우저 세션별 원시 수집 결과는 저장소 루트의 [`artifacts/reels-inventory-audit-2026-08-21/`](../../../artifacts/reels-inventory-audit-2026-08-21/)에 보존했다.
+전체 ID 배열은 [`research/reels-inventory/facebook-login-2026-08-21.json`](../../research/reels-inventory/facebook-login-2026-08-21.json)에 저장했다. 브라우저 세션별 원시 수집 결과는 저장소 루트의 [`artifacts/reels-inventory-audit-2026-08-21/`](../../artifacts/reels-inventory-audit-2026-08-21/)에 보존했다.
 
 ## 상태 해석
 

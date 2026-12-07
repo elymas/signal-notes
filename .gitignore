@@ -11,3 +11,6 @@ npm-debug.log*
 .DS_Store
 .idea/
 .vscode/
+
+# Raw research media, transcripts and source books: local only, never publish
+artifacts/
